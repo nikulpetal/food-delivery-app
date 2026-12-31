@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4">
+<div th:replace="~{fragments :: alerts}"></div>
+<h1 th:text="${r.name}"></h1>
+<p th:text="|${r.cuisine}. ${r.address}. ${r.phone}. Rating ${r.rating} / 5|"></p>
+<div th:each="g : ${menu}">
+  <h2 class="h4 mt-3" th:text="${g.key}"></h2>
+  <ul class="list-group"><li class="list-group-item d-flex justify-content-between align-items-center" th:each="i : ${g.value}">
+    <div><strong th:text="|${i.name}, ₹${i.price}|"></strong><br><small th:text="${i.description}"></small></div>
+    <form th:if="${i.available}" method="post" th:action="@{/cart/add}">
+      <input type="hidden" name="menuItemId" th:value="${i.id}"><input type="hidden" name="restaurantId" th:value="${r.id}">
+      <button class="btn btn-sm btn-danger">Add to cart</button></form>
+    <span th:unless="${i.available}" class="text-muted">Unavailable</span>
+  </li></ul>
+</div>
+<h2 class="h4 mt-4">Reviews</h2>
+<div class="card card-body mb-2" th:each="v : ${reviews}"><strong th:text="|${v.user.name}: ${v.rating}/5|"></strong><span th:text="${v.comment}"></span></div>
+<form sec:authorize="isAuthenticated()" method="post" th:action="@{/restaurants/{id}/reviews(id=${r.id})}">
+  <select name="rating" class="form-select mb-2"><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select>
+  <textarea name="comment" class="form-control mb-2" maxlength="1000" required placeholder="Your review"></textarea>
+  <button class="btn btn-danger">Post review</button>
+</form>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4">
+<div th:replace="~{fragments :: alerts}"></div>
+<p><a th:href="@{/admin/restaurants}">Restaurants</a> | <a th:href="@{/admin/menu}">Menu items</a> | <a th:href="@{/admin/deliveries}">Orders and deliveries</a></p>
+<h1 class="h3">Orders and deliveries</h1>
+<p th:each="p : ${persons}" th:text="|${p.name}, ${p.vehicleType}: ${p.available ? 'free' : 'on delivery'}|"></p>
+<div class="card card-body mb-2" th:each="o : ${orders}">
+  <strong th:text="|#${o.id} ${o.user.name}, ${o.restaurant.name}, ₹${o.totalAmount}, ${o.status}|"></strong>
+  <span th:if="${assigned.containsKey(o.id)}" th:text="|Delivery person: ${assigned.get(o.id)}|"></span>
+  <form class="d-flex gap-2" th:if="${!assigned.containsKey(o.id) and o.status != 'DELIVERED'}" method="post" th:action="@{/admin/orders/{id}/assign(id=${o.id})}">
+    <select name="personId" class="form-select"><option th:each="p : ${persons}" th:if="${p.available}" th:value="${p.id}" th:text="${p.name}"></option></select>
+    <button class="btn btn-sm btn-outline-danger">Assign</button></form>
+  <form th:if="${o.status != 'DELIVERED'}" method="post" th:action="@{/admin/orders/{id}/advance(id=${o.id})}"><button class="btn btn-sm btn-success mt-2">Move to next status</button></form>
+</div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

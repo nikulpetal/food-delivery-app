@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4">
+<div th:replace="~{fragments :: alerts}"></div>
+<h1 class="h3">Your cart</h1>
+<p th:if="${#lists.isEmpty(cart)}">Your cart is empty. Add food from a restaurant.</p>
+<div th:unless="${#lists.isEmpty(cart)}">
+  <div class="card card-body mb-2 d-flex flex-row gap-2 align-items-center" th:each="c : ${cart}">
+    <span class="flex-grow-1" th:text="|${c.menuItem.name}, ₹${c.menuItem.price} x ${c.quantity}|"></span>
+    <form class="d-flex gap-1" method="post" th:action="@{/cart/{id}(id=${c.id})}"><input type="number" name="quantity" class="form-control" min="1" max="20" th:value="${c.quantity}"><button class="btn btn-outline-secondary">Update</button></form>
+    <form method="post" th:action="@{/cart/{id}(id=${c.id})}"><input type="hidden" name="quantity" value="0"><button class="btn btn-outline-danger">Remove</button></form>
+  </div>
+  <p class="h4" th:text="|Total: ₹${total}|"></p>
+  <a class="btn btn-danger" th:href="@{/checkout}">Checkout</a>
+</div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

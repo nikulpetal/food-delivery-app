@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4">
+<div th:replace="~{fragments :: alerts}"></div>
+<form class="row g-2 mb-3" method="get" th:action="@{/restaurants}">
+  <div class="col-md-6"><input class="form-control" name="q" th:value="${q}" placeholder="Search restaurant"></div>
+  <div class="col-md-4"><select class="form-select" name="cuisine"><option value="">All cuisines</option>
+    <option th:each="c : ${cuisines}" th:value="${c}" th:text="${c}" th:selected="${c == cuisine}"></option></select></div>
+  <div class="col-md-2"><button class="btn btn-danger w-100">Search</button></div>
+</form>
+<p th:if="${#lists.isEmpty(restaurants)}">No restaurants match your search.</p>
+<div th:replace="~{fragments :: cards}"></div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

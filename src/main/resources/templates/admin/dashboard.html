@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4">
+<div th:replace="~{fragments :: alerts}"></div>
+<h1 class="h3">Admin dashboard</h1>
+<p><a th:href="@{/admin/restaurants}">Restaurants</a> | <a th:href="@{/admin/menu}">Menu items</a> | <a th:href="@{/admin/deliveries}">Orders and deliveries</a></p>
+<div class="row g-3">
+  <div class="col-md-3"><div class="card card-body"><span>Restaurants</span><strong class="h3" th:text="${restaurantCount}"></strong></div></div>
+  <div class="col-md-3"><div class="card card-body"><span>Orders</span><strong class="h3" th:text="${orderCount}"></strong></div></div>
+  <div class="col-md-3"><div class="card card-body"><span>Users</span><strong class="h3" th:text="${userCount}"></strong></div></div>
+  <div class="col-md-3"><div class="card card-body"><span>Deliveries</span><strong class="h3" th:text="${deliveryCount}"></strong></div></div>
+</div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

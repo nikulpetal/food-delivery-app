@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4">
+<div th:replace="~{fragments :: alerts}"></div>
+<h1 class="h3" th:text="|Order #${o.id} from ${o.restaurant.name}|"></h1>
+<div class="d-flex gap-2 my-4"><div class="step" th:each="s, it : ${steps}" th:classappend="${it.index <= steps.indexOf(o.status)} ? 'done'" th:text="${#strings.replace(s,'_',' ')}"></div></div>
+<p th:text="${a == null ? 'Delivery person not assigned yet.' : 'Delivery by ' + a.deliveryPerson.name + ', ' + a.deliveryPerson.phone}"></p>
+<p th:text="|Address: ${o.deliveryAddress}. Payment: ${o.paymentMethod}|"></p>
+<ul><li th:each="i : ${o.items}" th:text="|${i.menuItem.name} x ${i.quantity}, ₹${i.price} each|"></li></ul>
+<p class="h5" th:text="|Total: ₹${o.totalAmount}|"></p>
+<a class="btn btn-outline-danger" th:href="@{/orders/{id}(id=${o.id})}">Refresh status</a>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

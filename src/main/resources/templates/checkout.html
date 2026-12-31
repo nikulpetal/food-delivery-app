@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4">
+<div th:replace="~{fragments :: alerts}"></div>
+<div class="col-md-6 mx-auto card card-body">
+  <h1 class="h4">Checkout</h1><p class="h3" th:text="|₹${total}|"></p>
+  <form method="post" th:action="@{/checkout}">
+    <textarea name="address" class="form-control mb-2" maxlength="255" required th:text="${address}"></textarea>
+    <select name="method" class="form-select mb-2"><option value="COD">Cash on delivery</option><option value="UPI">UPI (simulated)</option><option value="CARD">Card (simulated)</option></select>
+    <p class="text-muted">Demo only. No real money is charged.</p>
+    <button class="btn btn-danger w-100">Place order</button>
+  </form>
+</div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4">
+<div th:replace="~{fragments :: alerts}"></div>
+<p><a th:href="@{/admin/restaurants}">Restaurants</a> | <a th:href="@{/admin/menu}">Menu items</a> | <a th:href="@{/admin/deliveries}">Orders and deliveries</a></p>
+<h1 class="h3">Manage menu</h1>
+<form class="row g-2 mb-4" method="post" th:action="@{/admin/menu}" th:object="${form}">
+  <input type="hidden" th:field="*{id}">
+  <div class="col-md-4"><label class="form-label">Restaurant</label><select class="form-select" th:field="*{restaurantId}"><option th:each="r : ${restaurants}" th:value="${r.id}" th:text="${r.name}"></option></select></div>
+  <div class="col-md-4"><label class="form-label">Category</label><select class="form-select" th:field="*{category}"><option value="Starters">Starters</option><option value="Main Course">Main Course</option><option value="Drinks">Drinks</option><option value="Desserts">Desserts</option></select></div>
+  <div class="col-md-4"><label class="form-label">Name</label><input type="text" class="form-control" th:field="*{name}"><small class="text-danger" th:errors="*{name}"></small></div>
+  <div class="col-md-4"><label class="form-label">Price</label><input type="number" class="form-control" th:field="*{price}"><small class="text-danger" th:errors="*{price}"></small></div>
+  <div class="col-md-4"><label class="form-label">Description</label><input type="text" class="form-control" th:field="*{description}"><small class="text-danger" th:errors="*{description}"></small></div>
+  <div class="col-md-4"><label class="form-label">Image URL</label><input type="text" class="form-control" th:field="*{imageUrl}"><small class="text-danger" th:errors="*{imageUrl}"></small></div>
+  <div class="col-12"><input type="checkbox" th:field="*{available}"> Available</div>
+  <div><button class="btn btn-danger">Save item</button></div>
+</form>
+<ul class="list-group"><li class="list-group-item d-flex gap-2" th:each="i : ${items}">
+  <span class="flex-grow-1" th:text="|${i.name}, ${i.restaurant.name}, ₹${i.price}, ${i.available ? 'Available' : 'Unavailable'}|"></span>
+  <a class="btn btn-sm btn-outline-secondary" th:href="@{/admin/menu(edit=${i.id})}">Edit</a>
+  <form method="post" th:action="@{/admin/menu/{id}/toggle(id=${i.id})}"><button class="btn btn-sm btn-outline-primary">Toggle availability</button></form>
+  <form method="post" th:action="@{/admin/menu/{id}/delete(id=${i.id})}" onsubmit="return confirm('Delete this?')"><button class="btn btn-sm btn-outline-danger">Delete</button></form>
+</li></ul>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>
